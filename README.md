@@ -1,115 +1,240 @@
-# Real-Time Health Monitoring & Predictive Analytics System
+ Real-Time Health Monitoring & Predictive Analytics System
 
-A beginner-friendly Data Science portfolio prototype built with Python, Streamlit, Pandas and Scikit-learn.
+An interactive healthcare analytics application built using Python, Machine Learning, and Streamlit to monitor patient health readings, identify unusual patterns, and visualize health trends through an interactive dashboard.
 
-## What it does
+ Project Overview
 
-- Loads sample patient vital-sign readings from CSV.
-- Cleans missing/invalid rows and duplicate records.
-- Displays heart rate, SpO₂, temperature and blood-pressure trends.
-- Flags potentially unusual readings using simple demo rules for small datasets and Isolation Forest for larger datasets.
-- Allows a user to upload another CSV and download processed results.
-- Includes a button that appends two clearly synthetic readings to demonstrate a new-data workflow.
+The Real-Time Health Monitoring & Predictive Analytics System** is a Data Science-based application designed to process and analyze patient health data.
 
-## Important limitations
+The system takes health readings such as heart rate, oxygen saturation (SpO₂), body temperature, and blood pressure, processes the collected information, and identifies potentially unusual health patterns using anomaly detection techniques.
 
-This is an educational demonstration, not a clinical system or medical device. The sample data is synthetic. Anomaly flags are not diagnoses and must not be used for treatment decisions. Do not upload real patient-identifiable information. The Isolation Forest output is an unsupervised anomaly score, not a validated medical prediction model.
+An interactive dashboard allows users to monitor health parameters, view patient-wise statistics, identify unusual readings, and download processed data.
 
-## Requirements
+The project demonstrates how Data Analytics and Machine Learning can support healthcare monitoring and data-driven decision-making.
 
-- Python 3.10 or newer
-- Internet connection for installing packages
+Objectives
 
-## Run on Windows (VS Code)
+- Monitor important patient health parameters.
+- Automate data preprocessing and validation.
+- Identify potentially unusual health readings using Machine Learning.
+- Visualize health trends through interactive dashboards.
+- Generate meaningful insights from structured health data.
+- Provide downloadable processed health records.
 
-1. Extract the ZIP file.
-2. Open the extracted `Real-Time-Health-Monitoring-System` folder in VS Code.
-3. Open Terminal → New Terminal.
-4. Create a virtual environment:
+Key Features
 
-   ```powershell
-   py -m venv .venv
-   .venv\Scripts\activate
-   ```
+1. Health Data Processing
+- Loads patient health readings from CSV files.
+- Handles missing and invalid values.
+- Removes duplicate records.
+- Converts and validates data types.
 
-5. Install dependencies:
+2. Health Parameter Monitoring
+Monitors the following health indicators:
 
-   ```powershell
-   python -m pip install -r requirements.txt
-   ```
+- Heart Rate (BPM)
+- Oxygen Saturation (SpO₂)
+- Body Temperature
+- Systolic Blood Pressure
+- Diastolic Blood Pressure
 
-6. Start the dashboard:
+3. Machine Learning-Based Anomaly Detection
+- Uses the Isolation Forest algorithm to identify unusual patterns in larger datasets.
+- Applies illustrative threshold-based rules for smaller datasets.
+- Highlights potentially unusual readings for further review.
 
-   ```powershell
-   python -m streamlit run app.py
-   ```
+4. Interactive Dashboard
+- Displays important health statistics.
+- Visualizes health parameters over time.
+- Provides patient-wise filtering.
+- Displays potentially unusual readings.
+- Shows processed patient records.
 
-7. Your browser should open automatically. If not, open the Local URL printed in the terminal (usually http://localhost:8501).
+5. Data Export
+- Allows users to download processed health records in CSV format.
 
-## CSV format for uploads
+System Architecture
 
-The CSV must contain these columns:
+The application follows the workflow below:
 
-`patient_id,timestamp,heart_rate,spo2,temperature,systolic_bp,diastolic_bp`
+       Patient Health Dataset
+                 |
+                 ▼
+          Data Collection
+                 |
+                 ▼
+        Data Preprocessing
+                 |
+       ┌─────────┴─────────┐
+       ▼                   ▼
+  Data Cleaning       Data Validation
+       |                   |
+       └─────────┬─────────┘
+                 |
+                 ▼
+       Anomaly Detection
+        (Isolation Forest)
+                 |
+                 ▼
+        Health Data Analysis
+                 |
+                 ▼
+       Interactive Dashboard
+                 |
+       ┌─────────┴─────────┐
+       ▼                   ▼
+  Health Trends       Anomaly Alerts
+       |                   |
+       └─────────┬─────────┘
+                 |
+                 ▼
+          Data Export
 
-Example:
+Technologies Used
 
-`P001,2026-12-01 09:00:00,78,98,36.8,118,76`
+| Technology | Purpose |
+| Python | Core programming language |
+| Pandas | Data processing and manipulation |
+| Scikit-learn | Machine Learning and anomaly detection |
+| Isolation Forest | Identification of unusual data patterns |
+| Streamlit | Interactive web application |
+| Matplotlib | Supporting data visualization |
+| CSV | Sample data storage and export |
+| Git & GitHub | Version control and project hosting |
 
-Use synthetic or properly de-identified data only.
+📂 Project Structure
 
-## Project structure
 
-```text
 Real-Time-Health-Monitoring-System/
+│
 ├── app.py
-├── requirements.txt
-├── README.md
+│
 ├── data/
 │   └── sample_health_readings.csv
-└── src/
-    ├── __init__.py
-    ├── metrics.py
-    └── pipeline.py
-```
+│
+├── src/
+│   ├── __init__.py
+│   ├── pipeline.py
+│   └── metrics.py
+│
+├── documentation/
+│   ├── Real-Time-Health-Monitoring-Project-Report.pdf
+│   ├── 01_dashboard_execution.png
+│   ├── 02_anomaly_alerts_execution.png
+│   └── 03_processed_data_preview.png
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
 
-## How to push to GitHub (easy method)
+Installation and Setup
 
-### Option A — GitHub website (no Git commands)
+Prerequisites
 
-1. Sign in at https://github.com.
-2. Click **New repository**.
-3. Repository name: `real-time-health-monitoring`
-4. Choose **Public** if you want recruiters to view it. Do not upload private data or secrets.
-5. Click **Create repository**.
-6. On the repository page, choose **Add file → Upload files**.
-7. Extract this ZIP on your computer.
-8. Drag the project files and folders into the upload area. Upload the contents of the project folder, not the ZIP itself.
-9. Enter commit message: `Initial project upload`.
-10. Click **Commit changes**.
+Make sure the following are installed:
 
-### Option B — VS Code terminal
+- Python 3.10 or above
+- Visual Studio Code
+- Git
+- Internet connection for installing dependencies
 
-After extracting and opening the project folder in VS Code, run:
+Step 1: Clone the Repository
+git clone https://github.com/YOUR-USERNAME/real-time-health-monitoring.git
 
-```bash
-git init
-git add .
-git commit -m "Initial health monitoring project"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/real-time-health-monitoring.git
-git push -u origin main
-```
+Step 2: Navigate to the Project Folder
+cd real-time-health-monitoring
 
-Replace `YOUR-USERNAME` with your GitHub username. Create the empty GitHub repository first. If Git asks you to sign in, complete the browser authentication.
+Step 3: Create a Virtual Environment
+python -m venv .venv
 
-## Suggested resume description
+Step 4: Activate the Virtual Environment
 
-**Real-Time Health Monitoring & Predictive Analytics System**  
-Technologies: Python, Pandas, Scikit-learn, Streamlit
+For Windows PowerShell:
+powershell
+.venv\Scripts\activate
 
-- Developed an interactive dashboard to visualize synthetic patient vital-sign readings and monitor trends.
-- Implemented data cleaning, validation and anomaly detection using Python, Pandas and Isolation Forest.
-- Added patient-level filtering, unusual-reading alerts and CSV export to support exploratory health-data analysis.
+Step 5: Install Required Dependencies
+pip install -r requirements.txt
 
-Only claim the technologies and features you have personally run and understood.
+Step 6: Run the Application
+python -m streamlit run app.py
+
+The application will open in your default browser.
+
+If it does not open automatically, visit:
+http://localhost:8501
+
+Sample Dataset
+
+The project includes a synthetic healthcare dataset containing:
+
+- 120 health readings
+- 8 sample patient identifiers
+- Timestamp information
+- Heart rate measurements
+- Oxygen saturation levels
+- Body temperature
+- Blood pressure readings
+
+The application also supports uploading custom CSV datasets.
+
+Expected CSV Format
+
+| Column | Description |
+|---|---|
+| patient_id | Unique sample patient identifier |
+| timestamp | Date and time of reading |
+| heart_rate | Heart rate in BPM |
+| spo2 | Oxygen saturation percentage |
+| temperature | Body temperature |
+| systolic_bp | Systolic blood pressure |
+| diastolic_bp | Diastolic blood pressure |
+
+Project Screenshots
+
+1. Dashboard Overview
+
+Displays summary statistics and visualizations of patient health parameters.
+
+![Dashboard Overview](documentation/01_dashboard_execution.png)
+
+2. Anomaly Detection
+
+Displays potentially unusual health readings identified by the detection pipeline.
+
+![Anomaly Detection](documentation/02_anomaly_alerts_execution.png)
+
+3. Processed Health Data
+
+Displays a preview of cleaned and processed patient health records.
+
+![Processed Data](documentation/03_processed_data_preview.png)
+
+Expected Outcomes
+
+- Simplified monitoring of patient health readings.
+- Improved organization of healthcare data.
+- Identification of potentially unusual patterns.
+- Interactive visualization of health trends.
+- Reduced manual effort in reviewing structured datasets.
+- Support for data-driven healthcare analysis.
+
+Future Enhancements
+
+The project can be extended with:
+
+- PostgreSQL integration for structured data storage.
+- Apache NiFi for automated data ingestion.
+- Apache Airflow for scheduled data pipeline orchestration.
+- Integration with wearable health monitoring devices.
+- Advanced Machine Learning models for predictive analytics.
+- User authentication and role-based access control.
+- Secure cloud deployment.
+- Real-time streaming of health data.
+ Applications
+
+- Healthcare data analytics.
+- Patient health monitoring demonstrations.
+- Medical data visualization.
+- Healthcare research and analysis.
+- Machine Learning-based anomaly detection.
